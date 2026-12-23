@@ -25,11 +25,15 @@ to build a single omnibus. Both commands rebuild the components.
 | Illustrated PDF and binding log | `binding/out/illustrated/` |
 | Component PDFs and plate maps | `books/*/out/` |
 | Plotter SVGs and wash previews | `books/*/build/` |
-| Books I–II WAVs and Pure Data patches | `books/*/canon/out/` |
+| Books I–II WAVs, Pure Data patches, and score sidecars | `books/*/canon/out/` |
+| Offline interactive canon player | `binding/out/canon-player/` |
 
 With the same dependencies, the build fixes the PDF timestamp through
 `SOURCE_DATE_EPOCH` unless the caller has set it. GitHub Actions packages these
 outputs as artifacts. The source tree carries the builders and input files.
+The canon-player artifact is a complete offline directory: extract it whole and
+open `index.html`. Its build and synchronization contract is in
+[CANON_PLAYER.md](CANON_PLAYER.md).
 
 For file entries in [SOURCES.json](../SOURCES.json), `tree_sha256` is the SHA-256
 of the imported bytes. The font entry hashes a path-sorted list of

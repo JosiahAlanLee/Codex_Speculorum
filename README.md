@@ -11,6 +11,7 @@ Download the artifacts from a successful [Build Codex Speculorum run](https://gi
 - **Codex-Speculorum-reading** contains the reading PDF and binding log.
 - **Codex-Speculorum-illustrated** contains the vellum-finished PDF and binding log.
 - **Codex-Speculorum-components** contains the individual book proofs, plotter SVGs, washes, and the 48 kHz WAVs and Pure Data patches for the canons in Books I–II.
+- **Codex-Speculorum-canon-player** contains the offline interactive player. Download and extract the whole artifact, then open `index.html` in a modern browser; keep `media/` beside it.
 
 ## Manuscript and source
 
@@ -38,3 +39,9 @@ python scripts/build.py
 ```
 
 The build runs the project checks and unit tests, generates the components, and binds and validates both editions. See the [build instructions](docs/BUILD.md) for output paths and vellum profiles and the [typeface inventory](common/fonts/README.md) for font sources and notices.
+
+## Offline canon player
+
+`python3 scripts/build_canon_player.py` validates the two renderer-generated score sidecars against their WAVs, copies the real canon plates, and writes `binding/out/canon-player/`. The page uses no network requests, external libraries, or server: its manifest is embedded in `manifest.js` so it also works over `file://`. Audio `currentTime` is the sole synchronization clock for section plates, latest notated voice onsets, the seek slider, and clickable score events.
+
+The voice display describes score articulations, not a real-time amplitude analysis; sustained envelopes and the drone are not separate displayed voices. `SHA256SUMS.txt` covers the packaged files. See [the player guide](docs/CANON_PLAYER.md) for controls, validation, and rebuilding.

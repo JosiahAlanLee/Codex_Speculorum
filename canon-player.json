@@ -1,0 +1,37 @@
+{
+  "schema": "codex-canon-player.v0.1",
+  "title": "Codex Speculorum · Offline Canon Player",
+  "canons": [
+    {
+      "id": "liber-i",
+      "title": "Liber I · Speculum Cancrizans",
+      "score": "books/01_liber_primus/canon/out/canon_cancrizans_bhairav_koopman.score.json",
+      "audio": "books/01_liber_primus/canon/out/canon_cancrizans_bhairav_koopman.wav",
+      "plates": [
+        {
+          "id": "tabula-i",
+          "title": "Tabula I · De Commate",
+          "path": "books/01_liber_primus/build/tabula-i.svg"
+        },
+        {
+          "id": "tabula-v",
+          "title": "Tabula V · Canon Cancrizans Bhairav",
+          "path": "books/01_liber_primus/build/tabula-v-canon.svg"
+        }
+      ]
+    },
+    {
+      "id": "liber-ii",
+      "title": "Liber II · Bibliotheca Sine Periodo",
+      "score": "books/02_liber_secundus/canon/out/canon_polymetricus_sine_periodo.score.json",
+      "audio": "books/02_liber_secundus/canon/out/canon_polymetricus_sine_periodo.wav",
+      "plates": [
+        {
+          "id": "tabula-vi",
+          "title": "Tabula VI · Fornix Sine Periodo",
+          "path": "books/02_liber_secundus/build/tabula-vi-aperiodic-vault.svg"
+        }
+      ]
+    }
+  ]
+}
