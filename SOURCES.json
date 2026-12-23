@@ -28,10 +28,10 @@
     "books/01_liber_primus/canon/play_koopman_canon.py": {
       "source": "nrro_cleanroom_av_engine.py + build_bhairav_entropy_scene.py",
       "hand": "Clean-room Just Intonation Crab Canon synthesizer & Pure Data exporter",
-      "tree_sha256": "9b8880c5080c087a8e33df61e149fbc9e4f2ca8f7a90a3a42c728fe994b6ad93",
+      "tree_sha256": "f14d141207ec8840467bb241497751011ebee9424b66a7297edba5f34d082ca9",
       "commit": "b002c3d",
       "visibility": "public",
-      "notes": "Synthesizes the 32-pulse Raag Bhairav retrograde-inversion Crab Canon (r_recta * r_cancri = 2:1) at 48 kHz stereo and emits koopman_raag_crab_canon.pd."
+      "notes": "Synthesizes the 32-pulse Raag Bhairav retrograde-inversion Crab Canon (r_recta * r_cancri = 2:1) at 48 kHz stereo, emits koopman_raag_crab_canon.pd, and writes the synchronized player score sidecar."
     },
     "books/02_liber_secundus/plates/tabulae.py": {
       "source": "openai/math Family 155 (PeriodicTilingThree.lean, Apache-2.0)",
@@ -52,10 +52,10 @@
     "books/02_liber_secundus/canon/play_skew_vault_canon.py": {
       "source": "Liber II Section IV + openai/math Family 155 Skew-Product Model",
       "hand": "Clean-room 3-axis Thue-Morse & Sturmian Just Intonation synthesizer & Pure Data Vanilla exporter",
-      "tree_sha256": "9804fcafd924adcb0844042f7357045a8eff861028ba363f205f27b36c6b18ca",
+      "tree_sha256": "f30c1eb16d839afceaecf7b5ad0f273d337c9d0453ae5a4105589d5e5d513ba1",
       "commit": "c2f155a",
       "visibility": "public",
-      "notes": "Synthesizes the 48 kHz stereo 3-axis Thue-Morse & Sturmian polymetric canon contrasting d=2 period-12 planar lock against d=3 non-repeating vault courses, and emits skew_vault_polymetric_canon.pd."
+      "notes": "Synthesizes the 48 kHz stereo 3-axis Thue-Morse & Sturmian polymetric canon contrasting d=2 period-12 planar lock against d=3 non-repeating vault courses, emits skew_vault_polymetric_canon.pd, and writes the synchronized player score sidecar."
     },
     "books/03_liber_tertius/plates/tabulae.py": {
       "source": "openai/math Family 369 (HotSpots.lean, Apache-2.0) + Chladni (1787)",
