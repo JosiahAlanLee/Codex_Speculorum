@@ -29,6 +29,7 @@ Playable 3-Axis Thue-Morse & Sturmian Polymetric Canon (`Canon Polymetricus Sine
 """
 
 from fractions import Fraction
+import json
 import math
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
@@ -474,9 +475,70 @@ def render_skew_canon_wav(out_wav: Path, bpm: float = 108.0) -> Dict:
         wf.setframerate(SR)
         wf.writeframes(pcm16.tobytes())
 
+    duration_s = n_samp / SR
+    events: List[Dict] = []
+    for row in planar_score:
+        k = row["step"]
+        notes = [{"voice": "x", "swara": row["x_swara"], "ratio": str(row["x_ratio"])}]
+        if k % 2 == 0 or row["stone_sub"] == 3:
+            notes.append({"voice": "z", "swara": row["z_swara"], "ratio": str(row["z_ratio"])})
+        if row["stone_sub"] in (0, 2):
+            notes.append({"voice": "y", "swara": row["y_swara"], "ratio": str(row["y_ratio"])})
+        events.append({"time_s": k * pulse_s, "kind": "planar", "step": k, "notes": notes})
+    events.append({"time_s": i_fracture / SR, "kind": "fracture-bell", "notes": []})
+    for row in vault_score:
+        k = row["step"]
+        st = row["st"]
+        sub = row["stone_sub"]
+        notes = [{"voice": "x", "swara": row["x_swara"], "ratio": str(row["x_ratio"])}]
+        if (k + st) % 2 == 0 or sub == 0:
+            notes.append({"voice": "z", "swara": row["z_swara"], "ratio": str(row["z_ratio"])})
+        if sub in (0, 2):
+            notes.append({"voice": "y", "swara": row["y_swara"], "ratio": str(row["y_ratio"])})
+        events.append({
+            "time_s": (offset_pulses + k) * pulse_s,
+            "kind": "sheared-vault",
+            "step": k,
+            "corridor": row["corridor_y"],
+            "notes": notes,
+        })
+    events.append({
+        "time_s": i_coda / SR,
+        "kind": "coda",
+        "notes": [
+            {"voice": "x", "swara": "E", "ratio": "5/2"},
+            {"voice": "z", "swara": "Sa + P", "ratio": "1/1 + 3/2"},
+            {"voice": "y", "swara": "Sa", "ratio": "1/2"},
+        ],
+    })
+    events.sort(key=lambda event: event["time_s"])
+    score_document = {
+        "schema": "codex-canon-score.v0.1",
+        "title": "Liber II · Canon Polymetricus Sine Periodo",
+        "sample_rate": SR,
+        "channels": 2,
+        "pcm_bits": 16,
+        "duration_s": duration_s,
+        "voices": [
+            {"id": "x", "name": "Vox Lapidis · Axis X", "pan": -0.50},
+            {"id": "z", "name": "Vox Fornicis · Axis Z", "pan": 0.50},
+            {"id": "y", "name": "Vox Axis Verticalis · Axis Y", "pan": 0.0},
+        ],
+        "sections": [
+            {"id": "planar", "title": "Section I · Pavimentum Planum (d = 2)", "start_s": 0.0, "end_s": i_fracture / SR, "plate": "tabula-vi"},
+            {"id": "fracture", "title": "Fractura Fornicis · Threshold bell", "start_s": i_fracture / SR, "end_s": offset_pulses * pulse_s, "plate": "tabula-vi"},
+            {"id": "vault", "title": "Section II · Fornix Sine Periodo (d = 3)", "start_s": offset_pulses * pulse_s, "end_s": i_coda / SR, "plate": "tabula-vi"},
+            {"id": "coda", "title": "Section III · Coda in Abysso", "start_s": i_coda / SR, "end_s": duration_s, "plate": "tabula-vi"},
+        ],
+        "events": events,
+    }
+    out_wav.with_suffix(".score.json").write_text(
+        json.dumps(score_document, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
     return {
         "wav_path": str(out_wav),
-        "duration_s": round(n_samp / SR, 3),
+        "duration_s": round(duration_s, 3),
         "peak_dbfs": round(20.0 * math.log10(float(np.max(np.abs(stereo)))), 2),
         "d2_pulses": len(planar_score),
         "d3_pulses": len(vault_score),

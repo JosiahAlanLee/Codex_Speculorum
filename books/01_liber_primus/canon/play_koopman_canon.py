@@ -19,6 +19,7 @@ Playable Koopman / Raag Bhairav Crab Canon (`Canon Cancrizans Koopmanianus`):
 """
 
 from fractions import Fraction
+import json
 import math
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -282,9 +283,65 @@ def render_canon_wav(out_wav: Path, bpm: float = 88.0) -> Dict:
         wf.setframerate(SR)
         wf.writeframes(pcm16.tobytes())
 
+    duration_s = n_samp / SR
+    events: List[Dict] = []
+    for row in score:
+        k = row["step"]
+        events.append({
+            "time_s": k * beat_s,
+            "kind": "exposition",
+            "step": k,
+            "notes": [{
+                "voice": "recta",
+                "swara": row["recta_swara"],
+                "ratio": str(row["recta_ratio"]),
+            }],
+        })
+    for row in score:
+        k = row["step"]
+        events.append({
+            "time_s": (pass_beats + k) * beat_s,
+            "kind": "crab-canon",
+            "step": k,
+            "notes": [
+                {"voice": "recta", "swara": row["recta_swara"], "ratio": str(row["recta_ratio"])},
+                {"voice": "cancri", "swara": row["cancri_swara"], "ratio": str(row["cancri_ratio"])},
+            ],
+        })
+    events.append({
+        "time_s": i_coda / SR,
+        "kind": "coda",
+        "notes": [
+            {"voice": "recta", "swara": "Sa", "ratio": "1/1"},
+            {"voice": "cancri", "swara": "P + S'", "ratio": "3/2 + 2/1"},
+        ],
+    })
+    events.sort(key=lambda event: event["time_s"])
+    score_document = {
+        "schema": "codex-canon-score.v0.1",
+        "title": "Liber I · Canon Cancrizans Koopmanianus",
+        "sample_rate": SR,
+        "channels": 2,
+        "pcm_bits": 16,
+        "duration_s": duration_s,
+        "voices": [
+            {"id": "recta", "name": "Vox Recta", "pan": -0.46},
+            {"id": "cancri", "name": "Vox Cancrizans", "pan": 0.46},
+        ],
+        "sections": [
+            {"id": "exposition", "title": "Pass I · Vox Recta exposition", "start_s": 0.0, "end_s": i_turn / SR, "plate": "tabula-i"},
+            {"id": "canon", "title": "Pass II · Two-voice crab canon and mirror bell", "start_s": i_turn / SR, "end_s": i_coda / SR, "plate": "tabula-v"},
+            {"id": "coda", "title": "Coda · Sa–Pa–Sa' resolution", "start_s": i_coda / SR, "end_s": duration_s, "plate": "tabula-v"},
+        ],
+        "events": events,
+    }
+    out_wav.with_suffix(".score.json").write_text(
+        json.dumps(score_document, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
     return {
         "wav_path": str(out_wav),
-        "duration_s": round(n_samp / SR, 3),
+        "duration_s": round(duration_s, 3),
         "peak_dbfs": round(20.0 * math.log10(float(np.max(np.abs(stereo)))), 2),
     }
 

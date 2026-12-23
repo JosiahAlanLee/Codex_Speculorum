@@ -26,6 +26,7 @@ def run_tests() -> None:
         "common/illum/tests",
         "common/illustrations/tests",
         "binding/tests",
+        "canon_player/tests",
         "docs/objections/tests",
     ):
         run([PY, "-m", "unittest", "discover", "-s", test_dir, "-p", "test_*.py", "-v"])
@@ -50,21 +51,24 @@ def main() -> int:
         build_script = REPO / "books" / book["id"] / "build.py"
         run([PY, str(build_script)])
 
-    # 2. Run unit tests unless skipped
+    # 2. Package the rendered WAVs, score sidecars and plates for offline playback
+    run([PY, "scripts/build_canon_player.py"])
+
+    # 3. Run unit tests unless skipped
     if not args.skip_tests:
         run_tests()
 
-    # 3. Assemble and validate Reading edition
+    # 4. Assemble and validate Reading edition
     if args.edition in ("all", "reading"):
         run([PY, "-m", "binding.bind"])
         run([PY, "-m", "binding.validate", f"binding/out/{slug}_reading.pdf"])
 
-    # 4. Assemble, vellum-finish, and validate Illustrated edition
+    # 5. Assemble, vellum-finish, and validate Illustrated edition
     if args.edition in ("all", "illustrated"):
         run([PY, "-m", "binding.bind_illustrated", "--vellum-profile", args.vellum_profile])
         run([PY, "-m", "binding.validate", f"binding/out/illustrated/{slug}_illustrated.pdf"])
 
-    # 5. Final post-build check
+    # 6. Final post-build check
     run([PY, "scripts/check_project.py", "--built", "--edition", args.edition])
     print(f"[build] Completed edition={args.edition} (vellum={args.vellum_profile}) successfully.")
     return 0

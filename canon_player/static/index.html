@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Codex Speculorum · Offline Canon Player</title>
+  <link rel="stylesheet" href="player.css">
+  <script src="manifest.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Codex Speculorum · Liber Canonum</p>
+    <h1>Offline Canon Player</h1>
+    <p>Audio, plate, section, and notated voice onsets share one clock. No network or server is used.</p>
+  </header>
+  <noscript><p class="error">JavaScript is required for synchronization. The WAV and SVG files remain available in <code>media/</code>.</p></noscript>
+  <main>
+    <section class="picker" aria-labelledby="canon-label">
+      <label id="canon-label" for="canon-select">Canon</label>
+      <select id="canon-select"></select>
+      <button id="play" type="button">Play</button>
+      <span id="status" role="status" aria-live="polite">Loading score…</span>
+    </section>
+
+    <section class="transport" aria-label="Audio transport">
+      <audio id="audio" controls preload="metadata"></audio>
+      <label for="seek">Seek through canon</label>
+      <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      <div class="time-row"><span id="time">0:00.000</span><span id="duration">0:00.000</span></div>
+    </section>
+
+    <div class="score-layout">
+      <section class="plate-panel" aria-labelledby="section-title">
+        <p class="eyebrow" id="section-kicker">Section</p>
+        <h2 id="section-title">Loading…</h2>
+        <img id="plate" alt="" width="700" height="1000">
+        <p id="plate-caption"></p>
+      </section>
+
+      <div class="reading-panel">
+        <section aria-labelledby="voices-title">
+          <h2 id="voices-title">Latest articulated notes</h2>
+          <p class="note">Onsets come from the synthesis score; sustained envelopes and the drone are not drawn as separate voices.</p>
+          <ul id="voices" class="voices"></ul>
+        </section>
+        <section aria-labelledby="sections-title">
+          <h2 id="sections-title">Sections</h2>
+          <div id="sections" class="section-buttons"></div>
+        </section>
+      </div>
+    </div>
+
+    <section aria-labelledby="events-title">
+      <h2 id="events-title">Score events</h2>
+      <p class="note">Select an event to seek. The current event is marked with <code>aria-current="true"</code>.</p>
+      <ol id="events" class="events"></ol>
+    </section>
+  </main>
+  <footer>
+    <p>Key commands: Space plays or pauses; Left and Right Arrow seek five seconds when focus is not in a control.</p>
+  </footer>
+</body>
+</html>
