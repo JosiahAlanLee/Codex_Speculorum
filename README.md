@@ -6,12 +6,15 @@ Volume II of the Codex series uses the 7 × 10 in setting, native procedural pla
 
 ## Read the current draft
 
-Download the artifacts from a successful [Build Codex Speculorum run](https://github.com/JosiahAlanLee/Codex_Speculorum/actions/workflows/build.yml).
+Download it from the [latest release](https://github.com/JosiahAlanLee/Codex_Speculorum/releases/latest):
 
-- **Codex-Speculorum-reading** contains the reading PDF and binding log.
-- **Codex-Speculorum-illustrated** contains the vellum-finished PDF and binding log.
+- [Illustrated edition](https://github.com/JosiahAlanLee/Codex_Speculorum/releases/latest/download/Codex_Speculorum_illustrated.pdf): the vellum-finished PDF.
+- [Reading edition](https://github.com/JosiahAlanLee/Codex_Speculorum/releases/latest/download/Codex_Speculorum_reading.pdf): the same book on plain paper, a smaller PDF.
+- [Offline canon player](https://github.com/JosiahAlanLee/Codex_Speculorum/releases/latest/download/Codex_Speculorum_canon_player.zip): unzip it all, then open `index.html` in a modern browser; keep `media/` beside it.
+
+Each [Build Codex Speculorum run](https://github.com/JosiahAlanLee/Codex_Speculorum/actions/workflows/build.yml) also keeps the newest build of these, with binding logs, for signed-in GitHub users, plus:
+
 - **Codex-Speculorum-components** contains the individual book proofs, plotter SVGs, washes, and the 48 kHz WAVs and Pure Data patches for the canons in Books I–II.
-- **Codex-Speculorum-canon-player** contains the offline interactive player. Download and extract the whole artifact, then open `index.html` in a modern browser; keep `media/` beside it.
 
 ## Manuscript and source
 
